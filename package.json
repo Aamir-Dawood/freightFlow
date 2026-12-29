@@ -1,0 +1,25 @@
+{
+  "name": "freightflow",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Multi-tenant B2B Logistics, Warehouse Inventory & UAE VAT Invoicing ERP",
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev:api": "npm --workspace=apps/api run dev",
+    "dev:web": "npm --workspace=apps/web run dev",
+    "build": "npm --workspace=apps/api run build && npm --workspace=apps/web run build",
+    "build:api": "npm --workspace=apps/api run build",
+    "build:web": "npm --workspace=apps/web run build",
+    "typecheck": "npm --workspace=apps/api run typecheck && npm --workspace=apps/web run typecheck",
+    "db:generate": "npm --workspace=apps/api run db:generate",
+    "db:push": "npm --workspace=apps/api run db:push",
+    "db:seed": "npm --workspace=apps/api run db:seed",
+    "db:studio": "npm --workspace=apps/api run db:studio"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
