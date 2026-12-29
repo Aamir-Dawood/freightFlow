@@ -13,12 +13,12 @@ import { setToken } from '../lib/api';
 
 const navItems = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
-  { to: '/inventory', label: 'Inventory', icon: Package },
-  { to: '/movements', label: 'Stock Ledger', icon: History },
-  { to: '/import', label: 'CSV Import', icon: Upload },
-  { to: '/warehouses', label: 'Warehouses', icon: WarehouseIcon },
-  { to: '/orders', label: 'Orders & Shipments', icon: Truck },
-  { to: '/invoices', label: 'UAE VAT Invoices', icon: FileText },
+  { to: '/warehouses', label: '1. Warehouses', icon: WarehouseIcon },
+  { to: '/inventory', label: '2. Inventory', icon: Package },
+  { to: '/import', label: '3. CSV Import', icon: Upload },
+  { to: '/movements', label: '4. Stock Ledger', icon: History },
+  { to: '/orders', label: '5. Orders & Shipments', icon: Truck },
+  { to: '/invoices', label: '6. UAE VAT Invoices', icon: FileText },
 ];
 
 export function Layout() {

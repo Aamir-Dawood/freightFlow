@@ -1,12 +1,14 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { CheckCircle2, Printer } from 'lucide-react';
+import { CheckCircle2, Plus, Printer } from 'lucide-react';
 import { apiFetch } from '../lib/api';
 import { Modal } from '../components/Modal';
 import type { Invoice } from '../types';
 
 export function InvoicesPage() {
   const queryClient = useQueryClient();
+  const navigate = useNavigate();
   const [selected, setSelected] = useState<Invoice | null>(null);
 
   const { data = [], isLoading, error } = useQuery({
@@ -29,9 +31,20 @@ export function InvoicesPage() {
 
   return (
     <div className="space-y-6">
-      <div className="print:hidden">
-        <h1 className="text-2xl font-bold text-slate-900">UAE VAT Invoices</h1>
-        <p className="text-sm text-slate-500">Tax invoices with TRN and automated 5% UAE VAT calculation</p>
+      <div className="flex flex-wrap items-center justify-between gap-4 print:hidden">
+        <div>
+          <h1 className="text-2xl font-bold text-slate-900">UAE VAT Invoices</h1>
+          <p className="text-sm text-slate-500">
+            Tax invoices are automatically generated when you create a B2B order (5% UAE VAT + TRN).
+          </p>
+        </div>
+        <button
+          onClick={() => navigate('/orders?new=1')}
+          className="flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
+        >
+          <Plus className="h-4 w-4" />
+          New Order & Invoice
+        </button>
       </div>
 
       <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm print:hidden">
