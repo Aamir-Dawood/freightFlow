@@ -15,12 +15,39 @@ import { invoicesRouter } from './modules/invoices/invoices.routes';
 
 export const app = express();
 
+const allowedOrigins = env.CORS_ORIGIN.split(',')
+  .map((o) => o.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+
+const vercelPreviewRegex = /^https:\/\/freightflow[a-z0-9-]*\.vercel\.app$/i;
+
 app.use(helmet());
-app.use(cors({ origin: env.CORS_ORIGIN.split(','), credentials: true }));
+app.use(
+  cors({
+    origin(origin, callback) {
+      // Allow non-browser tools (curl, Postman, health checks)
+      if (!origin) return callback(null, true);
+      const normalized = origin.replace(/\/+$/, '');
+      if (allowedOrigins.includes(normalized) || vercelPreviewRegex.test(normalized)) {
+        return callback(null, true);
+      }
+      return callback(null, false);
+    },
+    credentials: true,
+  })
+);
 app.use(express.json({ limit: '2mb' }));
 app.use(morgan(env.NODE_ENV === 'production' ? 'combined' : 'dev'));
 
-// Health & OpenAPI Docs
+// Root, Health & OpenAPI Docs
+app.get('/', (_req, res) => {
+  res.json({
+    service: 'freightflow-api',
+    status: 'ok',
+    health: '/api/health',
+    docs: '/api/docs',
+  });
+});
 app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok', service: 'freightflow-api', timestamp: new Date().toISOString() });
 });
