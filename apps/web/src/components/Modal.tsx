@@ -28,7 +28,7 @@ export function Modal({ open, title, onClose, children, maxWidthClass = 'max-w-l
             <X className="h-5 w-5" />
           </button>
         </div>
-        <div className="p-6">{children}</div>
+        <div className="p-4 sm:p-6">{children}</div>
       </div>
     </div>
   );
