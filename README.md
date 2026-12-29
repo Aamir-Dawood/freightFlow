@@ -6,7 +6,7 @@ A modular full-stack ERP platform built for **UAE logistics and trading SMEs** t
 
 ## Live Demo & API Docs
 
-- **Live Web App (Vercel):** https://freightflow-jhjx0nzng-aamir-dawoods-projects.vercel.app *(replace with your main Vercel domain if shortened)*
+- **Live Web App (Vercel):** https://freightflow-web-alpha.vercel.app/
 - **API Health Check (Render):** https://freightflow-2yqa.onrender.com/api/health
 - **Interactive Swagger / OpenAPI Docs:** https://freightflow-2yqa.onrender.com/api/docs
 - **GitHub Repository:** https://github.com/Aamir-Dawood/freightFlow
