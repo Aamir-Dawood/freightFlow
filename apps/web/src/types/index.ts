@@ -18,6 +18,7 @@ export interface DashboardSummary {
   totalRevenueAed: number;
   totalVatCollectedAed: number;
   ordersByStatus: Array<{ status: string; count: number }>;
+  revenueByEmirate: Array<{ emirate: string; revenueAed: number; orderCount: number }>;
 }
 
 export interface Warehouse {

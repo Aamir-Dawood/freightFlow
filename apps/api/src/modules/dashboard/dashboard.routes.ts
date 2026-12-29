@@ -18,7 +18,7 @@ dashboardRouter.get('/summary', async (req, res, next) => {
       }),
       prisma.order.findMany({
         where: { organizationId: orgId },
-        select: { status: true, totalAed: true, createdAt: true },
+        select: { status: true, totalAed: true, emirate: true, createdAt: true },
       }),
       prisma.invoice.findMany({
         where: { organizationId: orgId },
@@ -49,6 +49,18 @@ dashboardRouter.get('/summary', async (req, res, next) => {
       count: orders.filter((o) => o.status === status).length,
     }));
 
+    const emirateMap = new Map<string, { revenueAed: number; orderCount: number }>();
+    for (const o of orders) {
+      if (o.status === OrderStatus.CANCELLED) continue;
+      const existing = emirateMap.get(o.emirate) ?? { revenueAed: 0, orderCount: 0 };
+      existing.revenueAed = Math.round((existing.revenueAed + Number(o.totalAed)) * 100) / 100;
+      existing.orderCount += 1;
+      emirateMap.set(o.emirate, existing);
+    }
+    const revenueByEmirate = Array.from(emirateMap.entries())
+      .map(([emirate, stats]) => ({ emirate, ...stats }))
+      .sort((a, b) => b.revenueAed - a.revenueAed);
+
     res.json({
       warehousesCount,
       totalSkus: products.length,
@@ -57,6 +69,7 @@ dashboardRouter.get('/summary', async (req, res, next) => {
       totalRevenueAed: Math.round(totalRevenueAed * 100) / 100,
       totalVatCollectedAed: Math.round(totalVatCollectedAed * 100) / 100,
       ordersByStatus,
+      revenueByEmirate,
     });
   } catch (err) {
     next(err);
